@@ -12,7 +12,8 @@ export const SUPABASE_ANON_KEY =
 /** true เมื่อตั้งค่า Supabase จริงแล้ว (ไม่ใช่ค่า placeholder) */
 export function isSupabaseConfigured(): boolean {
   return (
-    SUPABASE_URL.startsWith("https://") &&
+    // http:// ด้วย — Supabase self-host บน server บริษัทอยู่ในวง LAN ไม่มี TLS
+    /^https?:\/\//.test(SUPABASE_URL) &&
     !SUPABASE_URL.includes("YOUR-PROJECT") &&
     SUPABASE_ANON_KEY.length > 20 &&
     !SUPABASE_ANON_KEY.includes("YOUR_ANON_KEY")
